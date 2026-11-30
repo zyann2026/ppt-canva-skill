@@ -39,6 +39,10 @@ Skip a gate only when the user already supplied that decision explicitly or says
 
 Use `references/layout_catalog.json` as the layout library index. Choose layouts by content intent, text capacity, and visual evidence type. Never force content into a layout whose slots do not match the content structure. If no catalog layout fits, recompose from locked template tokens and record the new layout candidate.
 
+## Component library
+
+Use `references/component_catalog.json` as the visual component index. Extract backgrounds, panels, photo frames, icons, illustrations, decorations, data displays, and typography pairs from the actual template before inventing replacements. Record source slide, bounding box, style class, and keep/replace/remove decision for every visual component. Replacement quality must match the old element type; flat native shapes fail on illustrated or textured templates.
+
 ## Hard gates
 
 - Read `references/tokens_and_gates.json` for machine-readable gates and `references/style_guide.md` for visual QA rules.
