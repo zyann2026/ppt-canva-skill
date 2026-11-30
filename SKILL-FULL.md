@@ -35,6 +35,10 @@ Work in stages. Stop at each approval gate and wait for the user before creative
 
 Skip a gate only when the user already supplied that decision explicitly or says to build now without staged approvals.
 
+## Layout selection
+
+Use `references/layout_catalog.json` as the layout library index. Choose layouts by content intent, text capacity, and visual evidence type. Never force content into a layout whose slots do not match the content structure. If no catalog layout fits, recompose from locked template tokens and record the new layout candidate.
+
 ## Hard gates
 
 - Read `references/tokens_and_gates.json` for machine-readable gates and `references/style_guide.md` for visual QA rules.
