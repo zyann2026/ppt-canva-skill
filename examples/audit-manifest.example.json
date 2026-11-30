@@ -1,65 +1,65 @@
 {
-    "deck": "Example Deck",
-    "items": [
-        {
-            "evidence": "Template, content, element mode, layout mode, and test slide approved in stages",
-            "id": "STAGED-APPROVALS",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Template fonts embedded in final PDF",
-            "id": "FONT-LOCK",
-            "status": "PASS"
-        },
-        {
-            "evidence": "All gates extracted into this manifest before building",
-            "id": "RULE-COVERAGE",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Every text shape mapped by role and slide",
-            "id": "SHAPE-MAP",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Every icon, photo, chart, and decoration inventoried",
-            "id": "VISUAL-RELEVANCE",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Cover and content slides carry topic-recognizable elements",
-            "id": "CONTEXT-ELEMENTS",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Bounding-box audit found no clipped visual element",
-            "id": "ELEMENT-COMPLETENESS",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Extracted final PDF text contains no template residue",
-            "id": "RESIDUAL-TEXT",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Full-size render checked word by word",
-            "id": "TEXT-FIT",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Body type scaled to panel size and readable on phone",
-            "id": "FONT-SCALE",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Text boxes checked against panels and decorations",
-            "id": "COLLISION",
-            "status": "PASS"
-        },
-        {
-            "evidence": "Every final slide inspected at full size",
-            "id": "VISUAL-AUDIT",
-            "status": "PASS"
-        }
-    ]
+  "deck": "Example Deck",
+  "items": [
+    {
+      "evidence": "Template, content, element mode, layout mode, and test slide approved in stages",
+      "id": "STAGED-APPROVALS",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Template fonts embedded in final PDF",
+      "id": "FONT-LOCK",
+      "status": "PASS"
+    },
+    {
+      "evidence": "All gates extracted into this manifest before building",
+      "id": "RULE-COVERAGE",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 1-10: every text shape mapped by role before editing",
+      "id": "SHAPE-MAP",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 1-10: icons, photos, charts, and decorations inventoried",
+      "id": "VISUAL-RELEVANCE",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 1 hero and slide 3 timeline elements match the topic",
+      "id": "CONTEXT-ELEMENTS",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 4 bbox audit found no clipped visual element",
+      "id": "ELEMENT-COMPLETENESS",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Extracted final PDF text contains no template residue",
+      "id": "RESIDUAL-TEXT",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 6 longest title checked at full size with no split word",
+      "id": "TEXT-FIT",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 5 body text measured readable on phone-width render",
+      "id": "FONT-SCALE",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 7 text boxes checked against panels and decorations",
+      "id": "COLLISION",
+      "status": "PASS"
+    },
+    {
+      "evidence": "Slide 1-10 inspected at full size after final render",
+      "id": "VISUAL-AUDIT",
+      "status": "PASS"
+    }
+  ]
 }

@@ -2,6 +2,8 @@
 
 Use this file when an AI cannot browse GitHub folders. It contains the skill, gates JSON, and style guide in one document.
 
+**Critical rule:** No deck is final until every audit-manifest item is PASS with specific evidence on the final render. Slide-related PASS evidence must cite slide numbers and concrete observations.
+
 ## SKILL.md
 
 ---
@@ -44,6 +46,8 @@ Skip a gate only when the user already supplied that decision explicitly or says
 - Body font size must scale to the panel. Wide panels with short text need larger, phone-readable type; inherited template sizes are not automatically correct.
 - Manual tables are limited to 4 columns and 5 rows including the header. Split larger tables across slides or convert them to cards/points.
 - No deck is final while any manifest item lacks PASS evidence on the final render.
+- PASS evidence must be specific, not generic. Slide-related gates must cite slide numbers and concrete observations, such as the longest text checked, a shape ID, a bounding-box result, or the exact element inspected. Generic evidence such as “checked carefully” fails.
+- If full-size rendering is unavailable, run geometric checks as an interim audit, but do not mark `TEXT-FIT` or `VISUAL-AUDIT` as PASS. Report the render blocker and request rendered slides/PDF or install a renderer such as LibreOffice plus Poppler.
 
 ## Validation
 
@@ -797,3 +801,6 @@ Urutan wajib: analisis template → topik/draf materi → mode ikon/elemen → m
 
 Nama font di PPTX saja tidak cukup. Font template asli wajib terpasang di mesin render sebelum PDF dibuat. Bila font tertanam di PPTX, ekstrak dan pakai font itu. Audit PDF final wajib memeriksa daftar font; font pengganti = gagal kecuali pengguna menyetujui substitusi.
 
+## Final reminder
+
+**Critical rule:** No deck is final until every audit-manifest item is PASS with specific evidence on the final render. Slide-related PASS evidence must cite slide numbers and concrete observations.

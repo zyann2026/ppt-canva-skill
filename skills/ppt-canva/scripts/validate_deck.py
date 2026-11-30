@@ -5,6 +5,7 @@ from pathlib import Path
 
 RESIDUAL = re.compile(r"lorem|placeholder|reallygreatsite|123-456|item \d+", re.I)
 REQUIRED = ["STAGED-APPROVALS","FONT-LOCK","RULE-COVERAGE","SHAPE-MAP","VISUAL-RELEVANCE","CONTEXT-ELEMENTS","ELEMENT-COMPLETENESS","RESIDUAL-TEXT","TEXT-FIT","FONT-SCALE","COLLISION","VISUAL-AUDIT"]
+SLIDE_SPECIFIC = {"SHAPE-MAP","VISUAL-RELEVANCE","CONTEXT-ELEMENTS","ELEMENT-COMPLETENESS","TEXT-FIT","FONT-SCALE","COLLISION","VISUAL-AUDIT"}
 
 def check_pptx(path):
     from pptx import Presentation
@@ -35,8 +36,10 @@ def check_manifest(path):
         item = by_id.get(item_id)
         if not item:
             failures.append(f"manifest missing {item_id}")
-        elif item.get("status") != "PASS" or len(item.get("evidence", "")) < 8:
+        elif item.get("status") != "PASS" or len(item.get("evidence", "")) < 24:
             failures.append(f"manifest {item_id} lacks PASS evidence")
+        elif item_id in SLIDE_SPECIFIC and not re.search(r"slide\s*\d+", item.get("evidence", ""), re.I):
+            failures.append(f"manifest {item_id} evidence must cite a slide number")
     return failures
 
 def main():

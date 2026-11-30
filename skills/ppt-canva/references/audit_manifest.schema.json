@@ -13,7 +13,7 @@
         "properties": {
           "id": {"type": "string"},
           "status": {"enum": ["PASS", "FAIL"]},
-          "evidence": {"type": "string", "minLength": 8}
+          "evidence": {"type": "string", "minLength": 24, "description": "Concrete evidence. Slide-related gates must cite slide numbers and specific observations."}
         }
       }
     }

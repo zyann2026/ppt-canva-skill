@@ -10,6 +10,8 @@ No Canva connection is required. The preferred input is a local exported templat
 
 ![Before and after visual QA](docs/assets/before-after.png)
 
+Before: residual template text, overlapping title/body, and a clipped element. After: locked fonts, full-size text-fit checks, and complete elements with manifest evidence.
+
 ## Workflow
 
 ```mermaid
@@ -32,6 +34,8 @@ The skill blocks final delivery until every manifest item has concrete `PASS` ev
 ```text
 Read https://raw.githubusercontent.com/zyann2026/ppt-canva-skill/main/SKILL-FULL.md and follow it as the skill for building this deck.
 ```
+
+Use the loader only when the AI can browse or fetch URLs. If it cannot open the raw file, paste the contents of `SKILL-FULL.md` manually instead of letting the AI improvise the rules.
 
 ### Claude Code plugin install
 
@@ -94,8 +98,8 @@ Each deck carries an `audit-manifest.json` with one evidence-backed item per gat
   "deck": "Example Deck",
   "items": [
     {"id": "FONT-LOCK", "status": "PASS", "evidence": "Template fonts embedded in final PDF"},
-    {"id": "TEXT-FIT", "status": "PASS", "evidence": "Full-size render checked word by word"},
-    {"id": "ELEMENT-COMPLETENESS", "status": "PASS", "evidence": "Bounding-box audit found no clipped visual element"}
+    {"id": "TEXT-FIT", "status": "PASS", "evidence": "Slide 6 longest title checked at full size with no split word"},
+    {"id": "ELEMENT-COMPLETENESS", "status": "PASS", "evidence": "Slide 4 bbox audit found no clipped visual element"}
   ]
 }
 ```
