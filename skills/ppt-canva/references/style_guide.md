@@ -249,3 +249,8 @@ Konfirmasi awal wajib menanyakan mode ikon/elemen: pertahankan ikon/elemen templ
 ## Kerja bertahap dengan persetujuan
 
 Urutan wajib: analisis template → topik/draf materi → mode ikon/elemen → mode layout → slide tes → bangun penuh → audit. Berhenti di tiap gerbang sampai pengguna menyetujui atau mengubah keputusan tahap itu.
+
+
+## Font lock wajib
+
+Nama font di PPTX saja tidak cukup. Font template asli wajib terpasang di mesin render sebelum PDF dibuat. Bila font tertanam di PPTX, ekstrak dan pakai font itu. Audit PDF final wajib memeriksa daftar font; font pengganti = gagal kecuali pengguna menyetujui substitusi.

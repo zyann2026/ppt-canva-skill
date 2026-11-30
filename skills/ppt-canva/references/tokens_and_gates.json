@@ -284,6 +284,10 @@
     "staged_approval_gate": {
       "rule": "Kerja PPT wajib bertahap dan berhenti di gerbang persetujuan: analisis template, topik/draf materi, mode ikon/elemen, mode layout, slide tes, lalu bangun penuh dan audit. Agen boleh menyiapkan analisis/rekomendasi, tetapi keputusan kreatif tidak diambil sendiri. Gerbang dilewati hanya bila pengguna sudah memberi keputusan itu eksplisit atau menyuruh bangun sekarang tanpa tahap.",
       "fail_if": "Deck dibangun penuh sebelum persetujuan tahap yang belum ditentukan pengguna."
+    },
+    "font_lock_gate": {
+      "rule": "Sebelum render, inventaris semua font template. Bila PPTX memuat font tertanam, ekstrak dan pasang font persis itu di mesin render. Verifikasi daftar font PDF final memakai font template. Render dengan font pengganti gagal kecuali pengguna menyetujui substitusi secara eksplisit.",
+      "fail_if": "PDF final memakai font pengganti seperti Inter/Arial/Calibri padahal font template tersedia atau tertanam."
     }
   },
   "cross_reference_policy": {
