@@ -28,7 +28,7 @@ The skill blocks final delivery until every manifest item has concrete `PASS` ev
 ### Loader prompt for chat AIs
 
 ```text
-Baca https://raw.githubusercontent.com/zyann2026/ppt-canva-skill/main/SKILL-FULL.md lalu ikuti sebagai skill untuk pembuatan deck ini.
+Read https://raw.githubusercontent.com/zyann2026/ppt-canva-skill/main/SKILL-FULL.md and follow it as the skill for building this deck.
 ```
 
 ### Claude Code plugin install
