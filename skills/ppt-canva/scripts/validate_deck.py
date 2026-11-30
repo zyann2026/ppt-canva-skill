@@ -23,6 +23,7 @@ def check_pptx(path):
         for shape in walk(slide.shapes):
             if shape.has_text_frame and shape.text.strip() and RESIDUAL.search(shape.text):
                 failures.append(f"slide {idx}: residual template text in grouped shape {shape.shape_id}")
+        for shape in slide.shapes:
             if str(shape.shape_type) not in ("TEXT_BOX (17)", "PICTURE (13)", "AUTO_SHAPE (1)"):
                 continue
             if shape.left is None:
