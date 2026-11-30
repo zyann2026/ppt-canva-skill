@@ -3,7 +3,7 @@
 import argparse, json, re, subprocess, sys
 from pathlib import Path
 
-RESIDUAL = re.compile(r"lorem|placeholder|reallygreatsite|123-456|item \d+", re.I)
+RESIDUAL = re.compile(r"lorem|placeholder|reallygreatsite|123-456|item \d+|initial consultation|data collection|accounting process|reporting & support|connor hamilton|june 2030", re.I)
 REQUIRED = ["STAGED-APPROVALS","FONT-LOCK","RULE-COVERAGE","SHAPE-MAP","VISUAL-RELEVANCE","CONTEXT-ELEMENTS","ELEMENT-COMPLETENESS","RESIDUAL-TEXT","TEXT-FIT","FONT-SCALE","COLLISION","VISUAL-AUDIT"]
 SLIDE_SPECIFIC = {"SHAPE-MAP","VISUAL-RELEVANCE","CONTEXT-ELEMENTS","ELEMENT-COMPLETENESS","TEXT-FIT","FONT-SCALE","COLLISION","VISUAL-AUDIT"}
 
@@ -12,8 +12,17 @@ def check_pptx(path):
     prs = Presentation(path)
     failures = []
     width, height = prs.slide_width, prs.slide_height
+    def walk(shapes):
+        for shape in shapes:
+            if shape.shape_type == 6:
+                yield from walk(shape.shapes)
+            else:
+                yield shape
+
     for idx, slide in enumerate(prs.slides, 1):
-        for shape in slide.shapes:
+        for shape in walk(slide.shapes):
+            if shape.has_text_frame and shape.text.strip() and RESIDUAL.search(shape.text):
+                failures.append(f"slide {idx}: residual template text in grouped shape {shape.shape_id}")
             if str(shape.shape_type) not in ("TEXT_BOX (17)", "PICTURE (13)", "AUTO_SHAPE (1)"):
                 continue
             if shape.left is None:
