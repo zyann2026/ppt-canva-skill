@@ -1,3 +1,9 @@
+## Loader prompt for chat AIs
+
+```text
+Baca https://raw.githubusercontent.com/zyann2026/ppt-canva-skill/main/SKILL-FULL.md lalu ikuti sebagai skill untuk pembuatan deck ini.
+```
+
 ## Claude Code plugin install
 
 ```text
