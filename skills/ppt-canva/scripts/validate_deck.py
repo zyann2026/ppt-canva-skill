@@ -23,6 +23,11 @@ def check_pptx(path):
         for shape in walk(slide.shapes):
             if shape.has_text_frame and shape.text.strip() and RESIDUAL.search(shape.text):
                 failures.append(f"slide {idx}: residual template text in grouped shape {shape.shape_id}")
+            if shape.has_text_frame and len(shape.text.strip()) > 80:
+                for para in shape.text_frame.paragraphs:
+                    spacing = para.line_spacing
+                    if isinstance(spacing, float) and spacing < 1.15:
+                        failures.append(f"slide {idx}: body line spacing {spacing} below 1.15")
         for shape in slide.shapes:
             if str(shape.shape_type) not in ("TEXT_BOX (17)", "PICTURE (13)", "AUTO_SHAPE (1)"):
                 continue
@@ -68,7 +73,7 @@ def main():
         for failure in failures:
             print("-", failure)
         return 1
-    print("PASS")
+    print("MECHANICAL PASS - visual audit still required")
     return 0
 
 if __name__ == "__main__":

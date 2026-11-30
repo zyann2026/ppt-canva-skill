@@ -59,6 +59,7 @@ Use `references/component_catalog.json` as the visual component index. Extract b
 - Body font size must scale to the panel. Wide panels with short text need larger, phone-readable type; inherited template sizes are not automatically correct.
 - Manual tables are limited to 4 columns and 5 rows including the header. Split larger tables across slides or convert them to cards/points.
 - No deck is final while any manifest item lacks PASS evidence on the final render.
+- Body text line spacing below 1.15 fails TEXT-FIT; validator output is mechanical only and never replaces full-size visual audit.
 - PASS evidence must be specific, not generic. Slide-related gates must cite slide numbers and concrete observations, such as the longest text checked, a shape ID, a bounding-box result, or the exact element inspected. Generic evidence such as “checked carefully” fails.
 - If full-size rendering is unavailable, run geometric checks as an interim audit, but do not mark `TEXT-FIT` or `VISUAL-AUDIT` as PASS. Report the render blocker and request rendered slides/PDF or install a renderer such as LibreOffice plus Poppler.
 
