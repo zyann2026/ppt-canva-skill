@@ -13,6 +13,10 @@ Build presentation decks from an existing template without letting template left
 - If the user gives only a Canva link and no Canva connector or signed-in session is available, do not block on connecting Canva. Ask for the exported PPTX/PDF, or use a public export when available, then continue from local files.
 - Never ask for Canva credentials in chat.
 
+## Template reference search
+
+When no template is supplied, or the current design taste is too flat, search for Canva template references before building. Use `references/template_search.json` for query templates, connector limits, search steps, and scoring criteria. Search the user's Canva designs and brand templates when a Canva connector is available; otherwise search public web results for Canva template pages or shortlinks. Shortlist 3-5 references with style class, font clues, color/background notes, and element style notes, then continue only after the taste direction is chosen or already locked.
+
 ## Required workflow
 
 Work in stages. Stop at each approval gate and wait for the user before creative execution continues. The agent may prepare analysis and recommendations, but must not decide creative direction alone.
