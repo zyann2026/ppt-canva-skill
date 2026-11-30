@@ -23,7 +23,7 @@ Build presentation decks from an existing template without letting template left
 
 ## Template reference search
 
-When no template is supplied, or the current design taste is too flat, search for Canva template references before building. Use `references/template_search.json` for query templates, connector limits, search steps, and scoring criteria. Search the user's Canva designs and brand templates when a Canva connector is available; otherwise search Canva's own template pages through the browser; articles are fallback clues only. Shortlist 3-5 references with style class, font clues, color/background notes, and element style notes, then continue only after the taste direction is chosen or already locked.
+When no template is supplied, or the current design taste is too flat, search for Canva template references before building. Use `references/template_search.json` for query templates, connector limits, search steps, and scoring criteria. Search the user's Canva designs and brand templates when a Canva connector is available; otherwise search Canva's own template pages through the browser; articles are fallback clues only. Derive the first keyword from the primary subject or audience, not a secondary modifier; time-box the search to one Canva pass, shortlist 3-5 references, then build or ask for a choice without wandering.
 
 ## Required workflow
 
