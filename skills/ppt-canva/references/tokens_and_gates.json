@@ -272,6 +272,10 @@
       "rule": "Bila topik sudah ada tetapi pengguna belum memberi outline lengkap, sebelum membangun wajib tampilkan draf materi: daftar slide/bagian beserta inti materi tiap slide dalam poin singkat. Minta persetujuan atau perubahan sebelum bangun, kecuali pengguna sudah memberi outline lengkap atau berkata eksplisit bangun/gas sekarang.",
       "format": "Slide 1: Judul — inti materi; Slide 2: ... — inti materi; dst.",
       "fail_if": "Deck dibangun dari topik saja tanpa daftar materi dan inti materi yang ditunjukkan ke pengguna."
+    },
+    "context_element_gate": {
+      "rule": "Setiap deck wajib punya rencana elemen konteks per slide. Cover wajib elemen hero topik; slide isi wajib ikon/ilustrasi/foto yang membuat konsepnya dikenali. Bila template hanya punya stok generik, buat atau cari elemen se-tipe (raster transparan untuk template ilustratif, foto untuk template foto, render 3D untuk template 3D), pasang di zona aman, dan buktikan di manifest CONTEXT-ELEMENTS. Menghapus elemen tak relevan saja tidak cukup bila slide masih tanpa elemen topik.",
+      "fail_if": "Deck hanya mengganti teks pada stok generik template tanpa elemen visual spesifik topik."
     }
   },
   "cross_reference_policy": {

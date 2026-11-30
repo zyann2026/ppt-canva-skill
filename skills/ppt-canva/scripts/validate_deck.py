@@ -4,7 +4,7 @@ import argparse, json, re, subprocess, sys
 from pathlib import Path
 
 RESIDUAL = re.compile(r"lorem|placeholder|reallygreatsite|123-456|item \d+", re.I)
-REQUIRED = ["RULE-COVERAGE","SHAPE-MAP","VISUAL-RELEVANCE","ELEMENT-COMPLETENESS","RESIDUAL-TEXT","TEXT-FIT","FONT-SCALE","COLLISION","VISUAL-AUDIT"]
+REQUIRED = ["RULE-COVERAGE","SHAPE-MAP","VISUAL-RELEVANCE","CONTEXT-ELEMENTS","ELEMENT-COMPLETENESS","RESIDUAL-TEXT","TEXT-FIT","FONT-SCALE","COLLISION","VISUAL-AUDIT"]
 
 def check_pptx(path):
     from pptx import Presentation
