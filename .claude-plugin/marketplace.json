@@ -1,0 +1,13 @@
+{
+  "name": "ppt-canva-skill",
+  "owner": {
+    "name": "Zyann"
+  },
+  "plugins": [
+    {
+      "name": "ppt-canva",
+      "source": "./",
+      "description": "Build editable Canva/PPTX presentation decks with staged approvals, contextual elements, and evidence-backed visual QA."
+    }
+  ]
+}

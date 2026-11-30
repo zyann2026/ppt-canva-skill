@@ -1,0 +1,8 @@
+{
+  "name": "ppt-canva",
+  "version": "1.0.0",
+  "description": "Build editable Canva/PPTX presentation decks with staged approvals, contextual elements, and evidence-backed visual QA.",
+  "author": {
+    "name": "Zyann"
+  }
+}

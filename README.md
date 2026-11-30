@@ -1,3 +1,14 @@
+## Claude Code plugin install
+
+```text
+/plugin marketplace add zyann2026/ppt-canva-skill
+/plugin install ppt-canva@ppt-canva-skill
+```
+
+## Claude web/app ZIP
+
+Stable download: https://github.com/zyann2026/ppt-canva-skill/releases/latest/download/ppt-canva-claude.zip
+
 ## Claude instant install
 
 Download the ready-to-upload ZIP from the latest GitHub Release: `ppt-canva-claude.zip`.
