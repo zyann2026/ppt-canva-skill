@@ -7,6 +7,12 @@ description: Build editable presentation decks from Canva/PPTX templates with lo
 
 Build presentation decks from an existing template without letting template leftovers, irrelevant icons, clipped elements, tiny fonts, or cloned layouts slip through.
 
+## Template input
+
+- A Canva account connection is optional. Prefer a local exported template PPTX plus PDF or thumbnails.
+- If the user gives only a Canva link and no Canva connector or signed-in session is available, do not block on connecting Canva. Ask for the exported PPTX/PDF, or use a public export when available, then continue from local files.
+- Never ask for Canva credentials in chat.
+
 ## Required workflow
 
 Work in stages. Stop at each approval gate and wait for the user before creative execution continues. The agent may prepare analysis and recommendations, but must not decide creative direction alone.

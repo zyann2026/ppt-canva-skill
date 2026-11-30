@@ -6,6 +6,8 @@
 
 Portable agent skill for building editable presentation decks from Canva/PPTX templates with locked design tokens, relevant same-type elements, recomposed layouts, and evidence-backed visual QA.
 
+No Canva connection is required. The preferred input is a local exported template PPTX plus PDF or thumbnails; a Canva link is optional when a connector or signed-in session is already available.
+
 ![Before and after visual QA](docs/assets/before-after.png)
 
 ## Workflow
