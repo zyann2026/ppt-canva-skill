@@ -1,3 +1,13 @@
+## Claude instant install
+
+Download the ready-to-upload ZIP from the latest GitHub Release: `ppt-canva-claude.zip`.
+
+1. Open Claude Settings → Capabilities → Skills.
+2. Upload `ppt-canva-claude.zip`.
+3. Enable the skill and start a new chat.
+
+If skill upload is unavailable, paste `CLAUDE-PROMPT.md` into Claude chat or a Claude Project.
+
 # ppt-canva-skill
 
 Portable agent skill for building editable presentation decks from Canva/PPTX templates with locked design tokens, relevant same-type elements, recomposed layouts, and evidence-backed visual QA.

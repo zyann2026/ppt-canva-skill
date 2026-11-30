@@ -1,0 +1,47 @@
+# PPT Canva — Claude Instant Prompt
+
+Paste this whole file into Claude chat or a Claude Project if skill upload is unavailable.
+
+---
+name: ppt-canva
+description: Build editable presentation decks from Canva/PPTX templates with locked tokens, relevant same-type elements, recomposed layouts, and evidence-backed visual QA. Use for PPT, slides, Canva template decks, presentation redesign, and deck audits.
+---
+
+# PPT Canva Skill
+
+Build presentation decks from an existing template without letting template leftovers, irrelevant icons, clipped elements, tiny fonts, or cloned layouts slip through.
+
+## Required workflow
+
+Work in stages. Stop at each approval gate and wait for the user before creative execution continues. The agent may prepare analysis and recommendations, but must not decide creative direction alone.
+
+1. **Template analysis gate:** Analyze the template page by page: tokens, components, layout families, placement patterns, fonts, panels, photo layers, and decorative elements. Report the template style and problematic built-in elements before building.
+2. **Topic and content-draft gate:** If no topic is known, ask for the topic with material recommendations. If a topic is known but no complete outline exists, present a content draft (draf materi): slide titles plus core material. Wait for approval or edits.
+3. **Element-mode gate:** Ask whether to keep relevant template icons/elements or create new contextual elements. Recommend new contextual elements when template art is generic or off-topic.
+4. **Layout-mode gate:** Ask whether the layout should stay close to the template, use light recomposition, or use total recomposition from locked tokens.
+5. **Placement and context-element plan:** After the choices above, create the placement map and context-element plan. Extract gates into a per-deck audit manifest with IDs and evidence. Required items include `STAGED-APPROVALS`, `RULE-COVERAGE`, `SHAPE-MAP`, `VISUAL-RELEVANCE`, `CONTEXT-ELEMENTS`, `ELEMENT-COMPLETENESS`, `RESIDUAL-TEXT`, `TEXT-FIT`, `FONT-SCALE`, `COLLISION`, and `VISUAL-AUDIT`.
+6. **Test-slide gate:** Build and render the riskiest slide first at full size. Show it for approval before building the full deck. Stop and fix on any collision, clipped element, split word, irrelevant visual, or unreadable font.
+7. **Full build and audit:** After test-slide approval, build the remaining slides, render the final PDF/PPTX, audit the exact delivered files, and report the audit result before calling the deck final.
+
+Skip a gate only when the user already supplied that decision explicitly or says to build now without staged approvals.
+
+## Hard gates
+
+- Read `references/tokens_and_gates.json` for machine-readable gates and `references/style_guide.md` for visual QA rules.
+- Every icon, photo, chart, logo, background photo layer, freeform image layer, and specific decoration must be inventoried with a keep/replace/remove decision. Specific decorations and photo layers on overlays/backgrounds are not exempt because they match the template style class. Generic building/architecture photos fail unless the topic is architecture or that exact place.
+- Replacement elements must match the old element type: illustrated templates need illustrated textured elements, 3D templates need 3D elements, photo templates need photos. Flat native shapes fail on illustrated templates.
+- A deck fails `CONTEXT-ELEMENTS` when it only swaps text into generic template art. The cover needs a topic hero element, and content slides need contextual icons/illustrations/photos tied to their concepts, rendered in the template style and fully visible.
+- Every visual element must be fully visible: its bounding box stays inside the slide and is not partially covered by panels, text, or shapes above it. Background bleed is the only exception.
+- Body font size must scale to the panel. Wide panels with short text need larger, phone-readable type; inherited template sizes are not automatically correct.
+- Manual tables are limited to 4 columns and 5 rows including the header. Split larger tables across slides or convert them to cards/points.
+- No deck is final while any manifest item lacks PASS evidence on the final render.
+
+## Validation
+
+Run the validator when Python is available:
+
+```bash
+python skills/ppt-canva/scripts/validate_deck.py deck.pptx --pdf deck.pdf --manifest audit-manifest.json
+```
+
+The validator checks out-of-bounds shapes, residual template text in extracted PDF text, and manifest PASS coverage. Visual relevance and same-type element quality still require full-size slide inspection.
