@@ -267,6 +267,11 @@
     "element_completeness_gate": {
       "rule": "Setiap elemen visual wajib utuh terlihat: bounding box berada penuh di dalam slide dan tidak tertutup sebagian oleh panel/teks/shape di atasnya. Elemen yang terpotong tepi slide atau tertutup sebagian adalah gagal, kecuali background bleed yang memang latar penuh. Audit wajib menghitung bbox terhadap tepi slide dan irisan dengan panel/teks.",
       "fail_if": "Ada ikon/dekorasi yang sebagian keluar slide, tertutup panel, atau hanya terlihat sebagian."
+    },
+    "content_brainstorm_gate": {
+      "rule": "Bila topik sudah ada tetapi pengguna belum memberi outline lengkap, sebelum membangun wajib tampilkan brainstorming materi: daftar slide/bagian beserta inti materi tiap slide dalam poin singkat. Minta persetujuan atau perubahan sebelum bangun, kecuali pengguna sudah memberi outline lengkap atau berkata eksplisit bangun/gas sekarang.",
+      "format": "Slide 1: Judul — inti materi; Slide 2: ... — inti materi; dst.",
+      "fail_if": "Deck dibangun dari topik saja tanpa daftar materi dan inti materi yang ditunjukkan ke pengguna."
     }
   },
   "cross_reference_policy": {

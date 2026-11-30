@@ -229,8 +229,8 @@ Satu cacat tabrakan yang belum terperbaiki menghentikan pengiriman deck.
 ### 1. Analisis template dulu
 Baca semua halaman PPT template. Catat warna, font, komponen, keluarga layout, dan pola penempatan tiap slide: posisi judul, foto, panel, dan ritme jaraknya.
 
-### 2. Analisis isi konten
-Pecah materi per slide. Tentukan jenis isi tiap slide: urutan, kategori, perbandingan, data, atau cerita.
+### 2. Brainstorming dan analisis isi konten
+Bila topik sudah ada tetapi outline belum lengkap, tampilkan dulu brainstorming materi ke pengguna: daftar slide/bagian beserta inti materi tiap slide dalam poin singkat. Minta persetujuan atau perubahan sebelum membangun, kecuali pengguna sudah memberi outline lengkap atau berkata eksplisit bangun/gas sekarang. Sesudah outline disetujui, pecah materi per slide dan tentukan jenis isi tiap slide: urutan, kategori, perbandingan, data, atau cerita.
 
 ### 3. Peta penempatan per slide
 Cocokkan jenis isi dengan pola penempatan yang dipelajari dari template. Buat peta penempatan seluruh deck sebelum membangun, lalu ikuti peta itu.

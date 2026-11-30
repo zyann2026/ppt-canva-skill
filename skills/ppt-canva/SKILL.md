@@ -10,7 +10,7 @@ Build presentation decks from an existing template without letting template left
 ## Required workflow
 
 1. Analyze the template page by page: tokens, components, layout families, placement patterns, fonts, panels, and decorative elements.
-2. Analyze the content per slide: topic, content type, text volume, tables, visuals, and reading order.
+2. If a topic is known but the user has not supplied a complete outline, present a content brainstorm before building: a slide-by-slide list with each slide title and its core material in short bullets. Ask for approval or edits before building, unless the user already supplied a complete outline or explicitly says to build now. Then analyze the approved content per slide: content type, text volume, tables, visuals, and reading order.
 3. Create a placement map before building. One layout family may appear at most twice in a deck and never back-to-back. Numbered lists are only for real sequences.
 4. Extract every relevant gate into a per-deck audit manifest with IDs and concrete evidence. Required items include `RULE-COVERAGE`, `SHAPE-MAP`, `VISUAL-RELEVANCE`, `ELEMENT-COMPLETENESS`, `RESIDUAL-TEXT`, `TEXT-FIT`, `FONT-SCALE`, `COLLISION`, and `VISUAL-AUDIT`.
 5. Build and render the riskiest slide first at full size. Stop and fix on any collision, clipped element, split word, irrelevant visual, or unreadable font.
