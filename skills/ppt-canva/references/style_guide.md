@@ -244,3 +244,8 @@ Cover wajib punya elemen hero topik yang langsung dikenali. Slide isi wajib puny
 ## Opsi ikon/elemen sebelum bangun
 
 Konfirmasi awal wajib menanyakan mode ikon/elemen: pertahankan ikon/elemen template yang relevan, atau buat elemen konteks baru. Bila template generik atau elemennya tidak nyambung topik, rekomendasikan elemen konteks baru.
+
+
+## Kerja bertahap dengan persetujuan
+
+Urutan wajib: analisis template → topik/draf materi → mode ikon/elemen → mode layout → slide tes → bangun penuh → audit. Berhenti di tiap gerbang sampai pengguna menyetujui atau mengubah keputusan tahap itu.

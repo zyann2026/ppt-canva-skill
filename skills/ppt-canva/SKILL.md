@@ -9,13 +9,17 @@ Build presentation decks from an existing template without letting template left
 
 ## Required workflow
 
-1. Analyze the template page by page: tokens, components, layout families, placement patterns, fonts, panels, and decorative elements.
-2. If a topic is known but the user has not supplied a complete outline, present a content draft (draf materi) before building: a slide-by-slide list with each slide title and its core material in short bullets. Ask for approval or edits before building, and include the icon/element mode choice in that same confirmation: keep relevant template icons/elements, or create new contextual elements. Recommend new contextual elements when template art is generic or off-topic. Skip the choice only when the user already supplied a complete outline plus an element mode, or explicitly says to build now. Then analyze the approved content per slide: content type, text volume, tables, visuals, and reading order.
-3. Create a placement map and a context-element plan before building. For every slide, name the topic-specific visual anchor that makes the content recognizable: cover hero element, concept icon/illustration, photo, chart, or symbol. If the template only has generic stock art, generate or source same-type contextual elements (transparent raster for illustrated templates, photos for photo templates, 3D renders for 3D templates) and place them in safe zones. Deleting irrelevant art is not enough when the slide still lacks a topic element. One layout family may appear at most twice in a deck and never back-to-back. Numbered lists are only for real sequences.
-4. Extract every relevant gate into a per-deck audit manifest with IDs and concrete evidence. Required items include `RULE-COVERAGE`, `SHAPE-MAP`, `VISUAL-RELEVANCE`, `CONTEXT-ELEMENTS`, `ELEMENT-COMPLETENESS`, `RESIDUAL-TEXT`, `TEXT-FIT`, `FONT-SCALE`, `COLLISION`, and `VISUAL-AUDIT`.
-5. Build and render the riskiest slide first at full size. Stop and fix on any collision, clipped element, split word, irrelevant visual, or unreadable font.
-6. Build the remaining slides from locked tokens and whole component groups. Content slides must be recomposed, not cloned by text replacement, unless recomposition would violate safe-zone or collision gates.
-7. Render the final PDF/PPTX and audit the exact files that will be delivered.
+Work in stages. Stop at each approval gate and wait for the user before creative execution continues. The agent may prepare analysis and recommendations, but must not decide creative direction alone.
+
+1. **Template analysis gate:** Analyze the template page by page: tokens, components, layout families, placement patterns, fonts, panels, photo layers, and decorative elements. Report the template style and problematic built-in elements before building.
+2. **Topic and content-draft gate:** If no topic is known, ask for the topic with material recommendations. If a topic is known but no complete outline exists, present a content draft (draf materi): slide titles plus core material. Wait for approval or edits.
+3. **Element-mode gate:** Ask whether to keep relevant template icons/elements or create new contextual elements. Recommend new contextual elements when template art is generic or off-topic.
+4. **Layout-mode gate:** Ask whether the layout should stay close to the template, use light recomposition, or use total recomposition from locked tokens.
+5. **Placement and context-element plan:** After the choices above, create the placement map and context-element plan. Extract gates into a per-deck audit manifest with IDs and evidence. Required items include `STAGED-APPROVALS`, `RULE-COVERAGE`, `SHAPE-MAP`, `VISUAL-RELEVANCE`, `CONTEXT-ELEMENTS`, `ELEMENT-COMPLETENESS`, `RESIDUAL-TEXT`, `TEXT-FIT`, `FONT-SCALE`, `COLLISION`, and `VISUAL-AUDIT`.
+6. **Test-slide gate:** Build and render the riskiest slide first at full size. Show it for approval before building the full deck. Stop and fix on any collision, clipped element, split word, irrelevant visual, or unreadable font.
+7. **Full build and audit:** After test-slide approval, build the remaining slides, render the final PDF/PPTX, audit the exact delivered files, and report the audit result before calling the deck final.
+
+Skip a gate only when the user already supplied that decision explicitly or says to build now without staged approvals.
 
 ## Hard gates
 

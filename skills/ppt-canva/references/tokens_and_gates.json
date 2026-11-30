@@ -280,6 +280,10 @@
     "element_mode_gate": {
       "rule": "Sebelum membangun, konfirmasi awal wajib memberi opsi ikon/elemen kepada pengguna: pertahankan ikon/elemen template yang relevan, atau buat elemen konteks baru. Opsi ini digabung dengan konfirmasi topik/draf materi. Bila elemen template generik atau tidak nyambung topik, rekomendasi wajib buat elemen konteks baru.",
       "fail_if": "Deck dibangun tanpa pilihan mode ikon/elemen dari pengguna padahal mode itu belum ditentukan."
+    },
+    "staged_approval_gate": {
+      "rule": "Kerja PPT wajib bertahap dan berhenti di gerbang persetujuan: analisis template, topik/draf materi, mode ikon/elemen, mode layout, slide tes, lalu bangun penuh dan audit. Agen boleh menyiapkan analisis/rekomendasi, tetapi keputusan kreatif tidak diambil sendiri. Gerbang dilewati hanya bila pengguna sudah memberi keputusan itu eksplisit atau menyuruh bangun sekarang tanpa tahap.",
+      "fail_if": "Deck dibangun penuh sebelum persetujuan tahap yang belum ditentukan pengguna."
     }
   },
   "cross_reference_policy": {
