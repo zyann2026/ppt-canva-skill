@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PPT deck audit manifest",
+  "type": "object",
+  "required": ["deck", "items"],
+  "properties": {
+    "deck": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["PASS", "FAIL"]},
+          "evidence": {"type": "string", "minLength": 8}
+        }
+      }
+    }
+  }
+}

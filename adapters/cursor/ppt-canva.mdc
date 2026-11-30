@@ -1,0 +1,7 @@
+---
+description: PPT Canva deck workflow and visual QA gates
+globs: ["**/*.pptx", "**/*.pdf", "**/*slide*", "**/*deck*"]
+alwaysApply: false
+---
+
+For presentation work, follow `skills/ppt-canva/SKILL.md`, `skills/ppt-canva/references/tokens_and_gates.json`, and `skills/ppt-canva/references/style_guide.md`. A deck is not final until the audit manifest passes on the final render.

@@ -1,0 +1,456 @@
+{
+  "name": "Sistem Desain PPT Canva Universal",
+  "version": "2.0-two-file",
+  "purpose": "Aturan logika keras untuk membuat PPT dari template Canva mana pun tanpa melenceng dari DNA visual template.",
+  "companion_files": {
+    "style_guide": {
+      "path": "style_guide.md",
+      "role": "Panduan visual deskriptif: tipografi, grid, komposisi komponen, warna, batas pop-up, dan checklist QA.",
+      "load_policy": "Wajib dibaca bersama file ini sebelum membangun slide. Bila ada konflik, tokens_and_gates.json menang untuk logika dan batas keras; style_guide.md menang untuk detail visual yang tidak diatur sebagai batas keras."
+    },
+    "legacy_source": {
+      "path": "desain.json",
+      "role": "Sumber arsip versi satu file. Jangan dipakai sebagai acuan utama setelah versi dua file ini aktif."
+    }
+  },
+  "execution_contract": {
+    "final_output": "PDF hasil render dari sumber Canva/PPTX yang sama dengan font template terpasang. PPTX/Canva hanya sumber edit.",
+    "slide_count_rule": "Jumlah slide mengikuti kebutuhan konten dan outline, bukan kuota halaman template.",
+    "hard_stop_rule": "Satu gate gagal berarti berhenti, perbaiki sumbernya, lalu render ulang. Jangan menyatakan selesai dari kode atau asumsi.",
+    "verification_rule": "Klaim selesai hanya setelah PDF final dibuka dan setiap halaman diperiksa visual."
+  },
+  "workflow": [
+    "1. Analisis PPT template: baca semua halaman, catat token warna/font, katalog komponen, keluarga layout, dan pola penempatan per slide (posisi judul, foto, panel, ritme jarak).",
+    "2. Analisis isi konten: pecah materi per slide, tentukan jenis isi tiap slide (urutan, kategori, perbandingan, data, cerita).",
+    "3. Petakan penempatan: cocokkan jenis isi dengan pola penempatan yang dipelajari dari template, buat rencana keluarga layout seluruh deck sebelum membangun.",
+    "4. Bangun slide paling berisiko dulu, render, inspeksi visual, revisi, render ulang.",
+    "5. Bangun sisa slide mengikuti peta penempatan, jaga keragaman keluarga layout.",
+    "6. Audit akhir wajib: peta shape lengkap, audit teks sisa mekanis, audit muat teks per kata, audit visual per slide ukuran penuh, keselamatan tabrakan, keragaman deck, anti-clone, jumlah halaman, teks editable.",
+    "7. Kirim PDF + PPTX."
+  ],
+  "tokens": {
+    "template_identity": {
+      "design_id": null,
+      "title": null,
+      "page_count": null,
+      "page_size_px": null,
+      "style_class": null,
+      "extraction_mode": "raw_xml_api | visual_fallback | hybrid",
+      "confidence": "high | medium | low"
+    },
+    "background": {
+      "stack": [],
+      "base_color": null,
+      "texture_or_media": null,
+      "shared_background_media": [],
+      "rule": "Media yang dipakai bersama banyak slide dianggap background dan tidak boleh diganti foto konteks."
+    },
+    "geometry": {
+      "slide_w": null,
+      "slide_h": null,
+      "margin_left": null,
+      "margin_right": null,
+      "margin_top": null,
+      "margin_bottom": null,
+      "panel": {
+        "x": null,
+        "y": null,
+        "w": null,
+        "h": null,
+        "radius": null
+      },
+      "title_zone": {
+        "x": null,
+        "y": null,
+        "w": null,
+        "h": null
+      },
+      "columns": [],
+      "dividers": [],
+      "safe_zones": []
+    },
+    "color": {
+      "background": null,
+      "panel": null,
+      "title": null,
+      "body": null,
+      "accent": null,
+      "muted": null,
+      "line": null
+    },
+    "typography": {
+      "title_font": null,
+      "title_font_ref": null,
+      "body_font": null,
+      "body_font_ref": null,
+      "accent_font": null,
+      "title_size_range": null,
+      "body_size": null,
+      "font_install_status": "installed | substituted_with_evidence | missing",
+      "rule": "Nama font saja tidak cukup. Font asli wajib terpasang di mesin render sebelum PDF dibuat."
+    },
+    "components": {
+      "cards": [],
+      "photo_frames": [],
+      "number_badges": [],
+      "tables": [],
+      "charts": [],
+      "decorations": [],
+      "popup_limits_ref": "style_guide.md#7-elemen-pop-up-dan-dekorasi"
+    },
+    "element_modes": {
+      "template_native": "Pakai elemen template apa adanya.",
+      "relevant_replacement": "Ganti elemen tidak relevan dengan elemen se-gaya yang mendukung topik.",
+      "no_specific_elements": "Hapus elemen spesifik dan pertahankan sistem gaya template saja."
+    }
+  },
+  "gates": {
+    "single_turn_confirmation_gate": {
+      "replaces": [
+        "topic_gate",
+        "choice_gate"
+      ],
+      "rule": "Gabungkan konfirmasi topik/outline dan mode elemen menjadi satu pertanyaan di awal. Agen memberi rekomendasi materi dan rekomendasi mode elemen dalam pesan yang sama, lalu menunggu jawaban sebelum test_slide.",
+      "when_user_only_sends_canva_link": "Tanya topik PPT sekaligus beri rekomendasi materi: pilihan topik beserta garis besar isi per bagian. Dalam pesan yang sama, rekomendasikan mode elemen yang paling cocok.",
+      "skip_condition": "Lewati pertanyaan hanya bila pengguna sudah memberi topik/outline dan mode elemen atau instruksi lengkap sejak awal, atau eksplisit berkata langsung buat tanpa pilihan.",
+      "style_ref": "style_guide.md#2-alur-interaksi-satu-putaran"
+    },
+    "token_gate": {
+      "rule": "Sebelum slide pertama, kunci token template: tumpukan background, geometri panel, warna, font judul/isi atau fontRef, posisi judul, margin, kartu, tabel/grafik, dekorasi, dan batas kolom.",
+      "raw_extraction_priority": [
+        "Canva API/read-design",
+        "XML PPTX: x, y, cx, cy, z-order, fontRef, warna, media rels",
+        "thumbnail halaman untuk verifikasi visual"
+      ],
+      "fallback": {
+        "trigger": "Akses XML/API terbatas, koordinat piksel tidak terbaca, z-order tidak jelas, fontRef hilang, atau token penting masih placeholder.",
+        "mode": "visual_analysis",
+        "procedure": [
+          "Ambil screenshot/thumbnail setiap halaman template.",
+          "Tandai grid kasar: margin, panel, zona judul, kolom, garis pemisah, bingkai foto, kartu, dan dekorasi.",
+          "Ukur proporsi relatif terhadap lebar dan tinggi slide, bukan menebak piksel absolut.",
+          "Tulis token hasil fallback dengan confidence medium atau low dan catat bagian yang tidak pasti.",
+          "Bandingkan render tes berdampingan dengan thumbnail template asli sebelum lanjut."
+        ],
+        "hard_rule": "Fallback visual bukan izin mengganti font, warna, background, atau geometri template dengan tebakan generik."
+      },
+      "fail_condition": "Token penting belum terisi dan fallback visual belum menghasilkan grid yang bisa dipakai.",
+      "style_ref": "style_guide.md#3-ekstraksi-token-dan-fallback-visual"
+    },
+    "content_layout_map": {
+      "rule": "Pilih layout dari jenis isi: urutan/langkah memakai nomor atau timeline; perbandingan memakai tabel atau dua kolom; kategori memakai kartu; data memakai tabel/grafik; cerita memakai foto besar dan teks pendek. List angka hanya untuk urutan, peringkat, atau langkah.",
+      "style_ref": "style_guide.md#5-pemetaan-isi-ke-layout"
+    },
+    "layout_invention_gate": {
+      "rule": "Template adalah DNA visual: warna, font, margin, radius sudut, panel, dan ritme jarak tetap mengikuti token terkunci. Di dalam batas itu, agen wajib merakit ulang komponen template menjadi grid baru. Cross-slide component mixing diizinkan dan didorong: komponen dari beberapa halaman template berbeda boleh digabung dalam satu slide baru selama token tetap sama. Dilarang bentuk bebas baru yang tidak punya padanan komponen/token di template.",
+      "style_ref": "style_guide.md#5-rekomposisi-layout-wajib"
+    },
+    "added_slide_gate": {
+      "rule": "Slide tambahan wajib menduplikat layout terdekat sekeluarga yang sudah dipakai atau layout template yang ritmenya sama. Jangan mengambil layout template lain yang membuat ritme visual deck melenceng."
+    },
+    "creativity_gate": {
+      "rule": "WAJIB rekomposisi layout yang aman. Dilarang memakai halaman template secara utuh hanya dengan mengganti teksnya, kecuali halaman Cover. Agen wajib membongkar komponen template (judul, kartu, bingkai foto, angka, dekorasi) dan merakitnya menjadi komposisi grid baru sesuai alur cerita konten tiap slide. Wajib rekomposisi tidak berarti wajib memindahkan teks secara acak; perpindahan hanya boleh ke zona kosong yang lolos uji irisan dan zona aman.",
+      "style_ref": "style_guide.md#5-rekomposisi-layout-wajib"
+    },
+    "layout_variety_gate": {
+      "rule": "Keluarga layout yang sama maksimal 2 slide isi per deck dan tidak berurutan. Daftar angka hanya untuk urutan/langkah sejati, bukan untuk semua kategori.",
+      "style_ref": "style_guide.md#5-rekomposisi-layout-wajib"
+    },
+    "photo_context_gate": {
+      "rule": "Setiap foto wajib sesuai isi slide itu sendiri. Foto slide lain tidak boleh dipakai ulang untuk topik berbeda; bila foto konteks belum ada, buat atau cari foto baru sebelum membangun slide."
+    },
+    "background_media_gate": {
+      "rule": "Media yang dipakai bersama oleh banyak slide adalah background template dan dilarang diganti foto konteks. Foto konteks hanya boleh mengganti media yang khusus menjadi bingkai foto pada slide itu."
+    },
+    "table_gate": {
+      "rule": "Bila isi membutuhkan tabel tetapi template tidak punya tabel, buat tabel hanya dari panel/kartu template yang sudah ada, dengan posisi judul dan margin template. Jangan membuat tabel generik di luar geometri template.",
+      "manual_table_limits": {
+        "max_columns": 4,
+        "preferred_columns": "3-4",
+        "max_rows": 5,
+        "count_header_as_row": true
+      },
+      "overflow_rule": "Jika data melebihi 4 kolom atau 5 baris, jangan memaksakan tabel manual. Pecah menjadi beberapa slide, atau ubah menjadi layout kartu/poin yang tetap memakai token template.",
+      "xml_safety": [
+        "Jangan menumpuk terlalu banyak shape kecil untuk meniru tabel besar.",
+        "Jaga urutan lapisan: panel tabel di bawah teks, garis di bawah teks, tidak ada shape yang menutup sel.",
+        "Render PDF sesudah tabel dibuat; bila sel bergeser atau teks terpotong, sederhanakan tabel atau pecah slide."
+      ],
+      "style_ref": "style_guide.md#8-tabel-manual"
+    },
+    "test_slide_gate": {
+      "rule": "Bangun dan render 1 slide paling berisiko dulu, yaitu slide rekomposisi dengan foto dan teks paling rapat. Periksa render itu secara visual untuk tabrakan teks-foto, teks tertutup, dan teks keluar zona aman. Bila ada satu saja tabrakan, berhenti, batalkan rekomposisi slide itu, dan perbaiki peta komponen sebelum deck penuh. Dilarang melanjutkan deck penuh dari tes yang gagal.",
+      "style_ref": "style_guide.md#9-checklist-qa-final"
+    },
+    "text_box_overlap_gate": {
+      "rule": "Sesudah mengganti teks, periksa kotak teks yang saling tumpang tindih di XML dan render. Kotak isi yang lebarnya menembus kolom sebelah wajib dipersempit ke kolomnya. Judul yang membungkus dua baris wajib dipersingkat atau diberi ruang sebelum isi."
+    },
+    "placement_collision_gate": {
+      "rule": "Uji irisan wajib dihitung, bukan ditebak dari render. Untuk setiap kotak teks judul/isi, hitung irisan bounding box-nya dengan setiap shape non-teks pada slide yang sama: foto, bingkai foto, panel, kartu lain, ikon, dekorasi, batang tepi, dan garis pemisah. Irisan lebih dari 0 = GAGAL, kecuali teks berada di dalam kartu/panel wadahnya sendiri. Teks tidak boleh berada di atas foto, di belakang foto, atau tertutup foto sebagian. Bila ikon/dekorasi template beririsan sesudah teks diganti atau sesudah rekomposisi, geser elemen non-teks itu keluar zona teks atau hapus elemen itu; jangan menggeser teks menembus foto.",
+      "style_ref": "style_guide.md#4-grid-dan-geometri"
+    },
+    "text_safe_zone_gate": {
+      "rule": "Setiap kotak teks wajib berada di zona aman kolomnya: tidak menyentuh batang tepi, garis pemisah kolom, panel, foto, bingkai foto, atau dekorasi. Sebelum render, hitung batas kiri-kanan tiap kolom dari elemen template, lalu pasang kotak judul dan isi di dalam batas itu dengan margin. Zona aman dihitung ulang sesudah setiap rekomposisi; zona aman lama tidak berlaku untuk posisi baru. QA gagal bila satu huruf pun terpotong, tertutup garis/elemen, atau menimpa foto.",
+      "style_ref": "style_guide.md#4-grid-dan-geometri"
+    },
+    "qa_gate": {
+      "rule": "Satu item QA gagal berarti perbaiki sebelum menyatakan selesai. QA wajib membuka PDF final dan memeriksa setiap halaman satu per satu, termasuk uji irisan teks terhadap foto/panel/dekorasi pada setiap halaman.",
+      "style_ref": "style_guide.md#9-checklist-qa-final",
+      "anti_template_clone": "Bila susunan koordinat elemen slide isi identik lebih dari 80% dengan halaman bawaan template asli, slide gagal QA karena terlalu kaku dan wajib direkomposisi ULANG dengan cara yang tetap lolos uji irisan dan zona aman. Kegagalan anti-clone tidak boleh diperbaiki dengan menciptakan tabrakan baru.",
+      "media_uniqueness_audit": "Sebelum menyatakan selesai, audit mekanis media PPTX: petakan hash tiap gambar konteks ke slide yang memakainya (relasi + r:embed). Satu foto konteks yang muncul di lebih dari satu slide = QA gagal dan wajib diganti foto konteks baru; media background template bersama dikecualikan sesuai background_media_gate. Audit ini wajib jalan walau render terlihat bersih, karena foto berulang lolos dari pemeriksaan visual sekilas (kasus deck Bayi/Pesawat 2026-11-29).",
+      "audit_protocol": "Empat audit wajib bersih pada render yang sama dengan file terkirim: (1) peta shape lengkap per peran, (2) audit teks sisa mekanis, (3) audit muat teks per kata, (4) audit visual per slide ukuran penuh. Contact sheet saja tidak cukup; contact sheet hanya untuk keragaman deck."
+    },
+    "layout_recomposition_gate": {
+      "rule": "Setiap slide isi wajib hasil rekomposisi, bukan clone halaman template, TETAPI rekomposisi hanya sah bila lolos uji keselamatan penempatan. Rekomposisi berarti memindahkan GRUP komponen utuh (bingkai foto beserta fotonya, kartu beserta teks di dalamnya, panel beserta isinya) ke zona grid baru yang kosong dan aman. Dilarang memindahkan kotak teks sendirian ke area yang ditempati foto/panel/dekorasi. Sebelum memindah apa pun, agen wajib membuat peta komponen per slide: daftar bounding box (x,y,cx,cy) dan jenis tiap shape (foto, panel, dekorasi, teks, garis). Posisi baru wajib diuji irisan bounding box terhadap semua shape non-teks. Irisan lebih dari 0 dengan foto/panel/dekorasi/garis = rekomposisi gagal dan wajib dibatalkan. Cover boleh mempertahankan komposisi template.",
+      "style_ref": "style_guide.md#5-rekomposisi-layout-wajib"
+    },
+    "visual_reflection_gate": {
+      "rule": "Deck hanya boleh dikirim sesudah loop refleksi visual selesai: render diperiksa per halaman, cacat tercatat diperbaiki, render ulang bersih, dan file terkirim terverifikasi sama dengan versi yang direview.",
+      "style_ref": "style_guide.md#10-loop-refleksi-visual"
+    },
+    "native_editability_gate": {
+      "rule": "Hasil akhir wajib editable: teks tetap teks, shape tetap shape, tabel/grafik data tetap objek data bila ada. Slide gambar penuh hanya boleh menjadi preview analisis, bukan deliverable akhir.",
+      "style_ref": "style_guide.md#10-katalog-komponen-dan-loop-refleksi-visual"
+    },
+    "capability_matrix_gate": {
+      "rule": "Jangan mengklaim fitur Canva, API, MCP, atau ekspor tersedia sebelum terkonfirmasi dari dokumentasi atau hasil uji saat ini. Bila kemampuan tidak tersedia, catat celahnya dan pakai fallback yang disetujui.",
+      "style_ref": "style_guide.md#10-katalog-komponen-dan-loop-refleksi-visual"
+    },
+    "template_distillation_gate": {
+      "rule": "PPTX/Canva mentah tidak langsung dipakai sebagai template generate. Distilasi dulu menjadi token, katalog komponen, dan katalog layout yang tervalidasi; jangan menempel struktur Master/Layout baru langsung ke file lama.",
+      "style_ref": "style_guide.md#10-katalog-komponen-dan-loop-refleksi-visual"
+    },
+    "usage_guardrails_gate": {
+      "rule": "Aksen terkuat template hanya untuk penanda terpenting pada slide. Warna kategori dan dekorasi tidak boleh bersaing dengan judul, data kunci, atau aksi utama.",
+      "style_ref": "style_guide.md#6-tipografi-warna-dan-komponen"
+    },
+    "deck_diversity_gate": {
+      "rule": "Ekspresi diukur di tingkat deck, bukan per slide. Sebelum membangun, agen wajib membuat rencana keluarga layout per slide dan menghitung pemakaiannya. Satu keluarga layout (misalnya daftar angka 1-2-3) maksimal 2 slide isi dalam satu deck dan tidak boleh berurutan lebih dari 1 kali. Slide kategori wajib memakai keluarga berbeda: foto-teks, tiga kolom, kartu, foto lingkaran, timeline, atau perbandingan. QA gagal bila keluarga yang sama mendominasi deck walau tiap slide lolos anti-clone terhadap template.",
+      "style_ref": "style_guide.md#5-rekomposisi-layout-wajib"
+    },
+    "template_analysis_gate": {
+      "rule": "Sebelum membangun, agen wajib menganalisis PPT template per halaman dan menuliskan pola penempatannya. Dilarang membangun hanya dari kesan visual umum.",
+      "style_ref": "style_guide.md#1-analisis-template-dulu"
+    },
+    "content_analysis_gate": {
+      "rule": "Sesudah analisis template, agen wajib menganalisis isi materi dan menentukan jenis isi tiap slide sebelum memilih layout.",
+      "style_ref": "style_guide.md#2-analisis-isi-konten"
+    },
+    "placement_map_gate": {
+      "rule": "Agen wajib membuat peta penempatan per slide dari pola template yang dipelajari, lalu membangun mengikuti peta itu.",
+      "style_ref": "style_guide.md#3-peta-penempatan-per-slide"
+    },
+    "shape_mapping_gate": {
+      "rule": "Sebelum mengganti teks, daftar semua shape teks template beserta ID, posisi, ukuran kotak, dan ukuran font. Setiap shape teks wajib punya keputusan: diganti teks topik, dihapus, atau dipertahankan karena bagian topik. Pemetaan berdasarkan urutan kemunculan saja dilarang; pemetaan wajib per peran shape. Shape teks tanpa keputusan = gagal sebelum render.",
+      "style_ref": "style_guide.md#11-protokol-audit-wajib-sebelum-kirim"
+    },
+    "residual_text_audit": {
+      "rule": "Sesudah render terakhir, ekstrak seluruh teks final dan cari mekanis teks bawaan template: Lorem ipsum, brand template, nama orang contoh, label generik (Service, Solution, Advantage, Problem), kontak contoh, judul agenda bawaan, dan label chart contoh. Satu temuan = gagal; perbaiki sumbernya lalu render dan audit ulang.",
+      "style_ref": "style_guide.md#11-protokol-audit-wajib-sebelum-kirim"
+    },
+    "text_fit_audit": {
+      "rule": "Judul, metrik lingkaran, dan label besar wajib diperiksa kata per kata pada render ukuran penuh. Kata terbelah oleh wrap, judul dua baris menimpa isi, atau caption tertutup kata besar = gagal. Perbaiki dengan mempersingkat teks atau menurunkan ukuran font shape itu.",
+      "style_ref": "style_guide.md#11-protokol-audit-wajib-sebelum-kirim"
+    },
+    "visual_element_relevance_gate": {
+      "rule": "Setiap elemen visual non-teks wajib masuk inventaris: ikon, foto, chart, logo brand, dekorasi spesifik. Setiap elemen wajib punya keputusan tertulis: relevan dengan isi slide, diganti elemen se-gaya yang relevan, atau dihapus. Ikon/foto bawaan template yang salah konteks (mis. megafon untuk Multiplayer, grafik naik untuk Streaming, gedung untuk Teknologi) = gagal. Elemen tanpa keputusan = gagal sebelum render. Objek dekorasi spesifik pada overlay/latar (mis. dadu, ceri, tangan, jamur) tetap elemen wajib inventaris; kelas gaya template tidak memberi pengecualian relevansi. Pengganti wajib se-tipe dengan elemen lama: template ilustratif memakai elemen ilustratif bertekstur, bukan shape native flat; relevansi tanpa kesetipean gaya adalah gagal.",
+      "style_ref": "style_guide.md#12-solusi-akhir-anti-kelewat"
+    },
+    "rule_coverage_gate": {
+      "rule": "MD/JSON pasif tidak cukup. Sebelum membangun, agen wajib mengekstrak semua gate menjadi manifest audit per deck: ID aturan, pemicu, bukti wajib, dan tindakan bila gagal. Deck hanya boleh dikirim bila setiap item manifest berstatus PASS dengan bukti (inventaris shape, hasil pencarian teks sisa, render per slide). Item tanpa bukti = belum PASS dan pengiriman terblokir.",
+      "style_ref": "style_guide.md#12-solusi-akhir-anti-kelewat"
+    },
+    "font_scale_gate": {
+      "rule": "Ukuran font isi wajib diskalakan ke kotak dan panelnya, bukan diwarisi membabi buta dari template. Bila panel lebar tetapi teks pendek, naikkan font isi sampai terbaca nyaman di layar HP dan mengisi panel secara proporsional; bila teks panjang, persingkat teks atau turunkan font hanya sampai tetap terbaca. Audit gagal bila isi terlihat kecil di panel lebar, panel kosong berlebihan, atau teks harus diperbesar manual untuk dibaca.",
+      "style_ref": "style_guide.md#13-skala-font-dan-kepadatan-isi"
+    },
+    "element_completeness_gate": {
+      "rule": "Setiap elemen visual wajib utuh terlihat: bounding box berada penuh di dalam slide dan tidak tertutup sebagian oleh panel/teks/shape di atasnya. Elemen yang terpotong tepi slide atau tertutup sebagian adalah gagal, kecuali background bleed yang memang latar penuh. Audit wajib menghitung bbox terhadap tepi slide dan irisan dengan panel/teks.",
+      "fail_if": "Ada ikon/dekorasi yang sebagian keluar slide, tertutup panel, atau hanya terlihat sebagian."
+    }
+  },
+  "cross_reference_policy": {
+    "from_tokens_to_style": "Setiap gate yang punya style_ref wajib membuka bagian style_guide.md itu sebelum eksekusi slide terkait.",
+    "from_style_to_tokens": "Setiap aturan visual di style_guide.md yang menyebut gate id wajib tunduk pada batas keras di file ini.",
+    "popup_detail_anchor": "Batas pop-up detail ada di style_guide.md#7-elemen-pop-up-dan-dekorasi dan dirujuk oleh tokens.components.popup_limits_ref serta placement_collision_gate."
+  },
+  "gate_hierarchy": {
+    "rule": "Urutan prioritas gate bersifat mutlak. Gate keselamatan penempatan mengalahkan gate kreativitas. Anti-Template-Clone tidak pernah membenarkan tabrakan teks dengan foto/panel/dekorasi.",
+    "priority_order": [
+      "text_safe_zone_gate",
+      "placement_collision_gate",
+      "text_box_overlap_gate",
+      "background_media_gate",
+      "token_gate",
+      "test_slide_gate",
+      "layout_recomposition_gate",
+      "creativity_gate",
+      "qa_gate.anti_template_clone"
+    ],
+    "conflict_resolution": "Bila rekomposisi membuat teks beririsan dengan foto, panel, garis pemisah, batang tepi, atau dekorasi, rekomposisi itu batal. Agen wajib memilih rekomposisi lain yang lolos uji irisan, atau mempertahankan zona aman asli dan mengubah ritme lewat cara lain yang aman."
+  },
+  "adopted_patterns": {
+    "selection_rule": "Adopsi mekanisme terbaik saja, bukan seluruh repo. Pola yang bertabrakan dengan gate keselamatan penempatan, editabilitas teks, atau token lock ditolak.",
+    "sources": [
+      {
+        "repo": "hugohe3/ppt-master",
+        "adopted": [
+          "Routing eksplisit: generate baru, isi template PPTX yang ada, buat template reusable (brand/style/layout/deck), dan enhance deck jadi adalah rute berbeda dengan kontrak preservasi masing-masing.",
+          "Native editability: hasil wajib objek PowerPoint asli yang bisa diedit (shape, teks, tabel/grafik data), bukan gambar rata.",
+          "Pemisahan Brand/Style/Layout/Deck sebagai lapisan sistem desain.",
+          "Argumen/struktur dulu, desain per halaman kemudian."
+        ]
+      },
+      {
+        "repo": "icip-cas/PPTAgent + DeepPresenter",
+        "adopted": [
+          "Dua tahap edit-based: analisis presentasi referensi untuk mengekstrak tipe fungsional slide dan skema konten, lalu susun outline dan aksi edit iteratif dari slide referensi terpilih.",
+          "Environment-grounded reflection: koreksi berdasarkan render slide nyata, bukan refleksi internal.",
+          "Evaluasi tiga dimensi: Content, Design, Coherence.",
+          "Delivery strict: file terkirim diverifikasi sama dengan versi yang direview; review slides lalu review deck."
+        ]
+      },
+      {
+        "repo": "canva-sdks/canva-developer-agent-kit",
+        "adopted": [
+          "Capability matrix gate: jangan mengklaim kemampuan Canva/API tersedia sebelum terkonfirmasi dokumentasi/matrik kemampuan saat ini.",
+          "Pilih integrasi paling sederhana yang memenuhi kebutuhan; bedakan lapisan interaksi agen dan lapisan integrasi produk.",
+          "Recipes sebagai pola workflow konkret dengan input terstruktur."
+        ]
+      },
+      {
+        "repo": "presenton/presenton",
+        "adopted": [
+          "Template kustom dapat dibuat dari PPTX yang sudah ada; layout katalog eksplisit dan ekspor PPTX/PDF tetap editable.",
+          "Preview layout sebelum generate penuh."
+        ]
+      },
+      {
+        "repo": "JuneYaooo/gpt-image2-ppt-skills",
+        "adopted": [
+          "Render template menjadi gambar per halaman untuk analisis gaya sebelum generate.",
+          "Preview satu slide dulu sebelum deck penuh agar koreksi gaya murah."
+        ],
+        "rejected": "Mode bawaan slide gambar penuh ditolak karena teks tidak editable dan angka/tabel rawan salah."
+      },
+      {
+        "repo": "hugohe3/ppt-master AGENTS.md",
+        "adopted": [
+          "Titik masuk wajib: baca aturan induk sebelum tugas PPT.",
+          "Pilih tepat satu jenis template reusable: brand, style, layout, atau deck.",
+          "PPTX mentah tidak langsung menjadi template generate; distilasi dulu menjadi workspace template.",
+          "Dilarang menempel struktur Master/Layout langsung ke PPTX/SVG lama.",
+          "Pemeriksa kualitas final dan ekspor serial; rekonstruksi gambar tidak boleh memakai kulit screenshot satu slide penuh.",
+          "Satu pemilik untuk setiap aturan lintas file agar tidak ada aturan ganda yang konflik."
+        ]
+      },
+      {
+        "repo": "nexu-io/open-design Canva DESIGN.md",
+        "adopted": [
+          "Struktur token eksplisit: warna, skala tipografi berbobot, spasi berbasis kelipatan tetap, radius, border, dan bayangan dicatat sebagai token.",
+          "Usage guardrails: warna/aksen utama hanya untuk penanda terpenting, warna kategori tidak bersaing dengan aksi utama.",
+          "Spesifikasi komponen per jenis (kartu, chip, tombol, input) agar rakitan konsisten."
+        ],
+        "rejected": "Warna gradien ungu-biru dan font Canva Sans dari file itu tidak diadopsi sebagai token deck, karena token deck wajib berasal dari template aktif pengguna."
+      }
+    ],
+    "rejected": "Generator bebas tanpa token lock, slide gambar penuh sebagai hasil akhir, klaim kemampuan API tanpa verifikasi, dan rekomposisi acak tanpa uji irisan."
+  },
+  "design_system_layers": {
+    "brand_tokens": "Warna, font judul/isi, logo/ikon gaya, dan suara visual dari template aktif. Terkunci sebelum slide pertama.",
+    "style_tokens": "Nilai visual bawaan: panel, radius sudut, bayangan, ritme jarak, hierarki judul-isi, dan kosakata peran halaman.",
+    "layout_catalog": "Struktur netral yang boleh dipakai ulang: cover, foto-kiri teks-kanan, foto-kanan teks-kiri, dua kolom, tiga kolom horizontal, asimetris 7+5, timeline, statistik, tabel kecil, foto besar teks pendek, penutup.",
+    "deck_family": "Keluarga prototipe berulang untuk deck ini: layout yang sudah lolos tes slide menjadi acuan slide tambahan sekeluarga."
+  },
+  "component_catalog_contract": {
+    "rule": "Sebelum membangun deck, agen wajib menyusun katalog komponen dari template aktif. Setiap komponen dicatat sebagai blok bangunan dengan peran, bounding box asal, zona aman, dan kombinasi yang diizinkan. Slide baru hanya boleh dirakit dari komponen katalog ini.",
+    "component_fields": [
+      "id",
+      "role (judul|isi|kartu|bingkai_foto|angka|panel|dekorasi|garis)",
+      "source_page",
+      "bbox (x,y,cx,cy)",
+      "safe_zone",
+      "allowed_moves",
+      "forbidden_overlaps"
+    ],
+    "composition_rule": "Kombinasi bebas diizinkan antar komponen katalog, termasuk cross-slide mixing, selama token brand/style tetap terkunci dan hasil rakitan lolos uji irisan bounding box serta zona aman."
+  },
+  "visual_reflection_loop": {
+    "rule": "Refleksi wajib berbasis artefak render, bukan ingatan internal. Agen tidak boleh menyatakan slide benar hanya dari XML atau niat layout.",
+    "steps": [
+      "Render slide tes dan deck menjadi PDF/gambar.",
+      "Inspeksi setiap gambar slide satu per satu.",
+      "Catat cacat per slide: tabrakan teks-foto, teks terpotong, ruang kosong berlebih, elemen tidak relevan, font fallback.",
+      "Revisi terarah hanya pada cacat yang tercatat.",
+      "Render ulang dan inspeksi lagi sampai bersih.",
+      "Verifikasi file PDF/PPTX terkirim adalah versi yang sama dengan yang direview."
+    ],
+    "stop_rule": "Satu cacat tabrakan yang belum terperbaiki menghentikan pengiriman deck."
+  },
+  "route_contract": {
+    "rule": "Tentukan rute sebelum bekerja dan patuhi kontrak preservasinya.",
+    "routes": {
+      "generate_from_template": "Template Canva aktif adalah sumber DNA; ekstrak token dan katalog komponen, lalu rakit deck baru yang editable.",
+      "fill_existing_pptx": "Isi PPTX yang ada dengan konten baru sambil mempertahankan desain dan halaman yang tidak diubah.",
+      "create_reusable_template": "Distilasi brand/style/layout/deck reusable dari referensi tanpa mengubah file referensi di tempat.",
+      "enhance_finished_deck": "Tambahkan perbaikan pada deck jadi tanpa merusak struktur yang sudah lolos QA."
+    }
+  },
+  "reference_analysis_contract": {
+    "rule": "Analisis referensi wajib menghasilkan tipe fungsional tiap slide (cover, definisi, proses, perbandingan, data, cerita, penutup) dan skema kontennya (judul, isi, bukti/data, visual) sebelum outline dibangun.",
+    "evaluation_dimensions": [
+      "Content: isi benar, lengkap, tidak mengarang data.",
+      "Design: token, grid, zona aman, dan uji irisan lolos.",
+      "Coherence: alur antar-slide nyambung dan ritme layout tidak monoton."
+    ]
+  },
+  "audit_manifest_contract": {
+    "principle": "Aturan tidak boleh hanya dibaca; aturan wajib diubah menjadi checklist yang memblokir pengiriman.",
+    "required_evidence": [
+      "inventaris shape teks per peran",
+      "inventaris elemen visual per slide beserta keputusan relevansi",
+      "hasil pencarian teks sisa = 0 temuan",
+      "render PDF final",
+      "gambar tiap slide ukuran penuh",
+      "daftar cacat per slide dan status perbaikannya"
+    ],
+    "blocking_rule": "Satu item manifest belum PASS atau tanpa bukti berarti deck tidak boleh dinyatakan selesai dan tidak boleh dikirim sebagai final.",
+    "manifest_items": [
+      {
+        "id": "RULE-COVERAGE",
+        "check": "Semua gate relevan diekstrak ke manifest sebelum bangun",
+        "evidence": "manifest per deck"
+      },
+      {
+        "id": "SHAPE-MAP",
+        "check": "Semua shape teks terpetakan per peran",
+        "evidence": "inventaris shape"
+      },
+      {
+        "id": "VISUAL-RELEVANCE",
+        "check": "Semua ikon/foto/chart relevan, diganti, atau dihapus",
+        "evidence": "inventaris elemen visual"
+      },
+      {
+        "id": "RESIDUAL-TEXT",
+        "check": "Pencarian teks sisa template = 0",
+        "evidence": "hasil ekstraksi teks final"
+      },
+      {
+        "id": "TEXT-FIT",
+        "check": "Tidak ada kata terbelah atau judul menimpa isi",
+        "evidence": "render ukuran penuh"
+      },
+      {
+        "id": "VISUAL-AUDIT",
+        "check": "Tiap slide diperiksa ukuran penuh satu per satu",
+        "evidence": "gambar per slide + daftar cacat"
+      },
+      {
+        "id": "FONT-SCALE",
+        "check": "Font isi proporsional terhadap panel dan terbaca di HP",
+        "evidence": "render ukuran penuh tiap slide isi"
+      }
+    ]
+  }
+}

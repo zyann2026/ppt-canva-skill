@@ -1,0 +1,33 @@
+# ppt-canva-skill
+
+Portable agent skill for building editable presentation decks from Canva/PPTX templates with locked design tokens, relevant same-type elements, recomposed layouts, and evidence-backed visual QA.
+
+## Install
+
+### Muse / Agent Skills
+
+Copy `skills/ppt-canva` into your skills directory, or clone this repo and point your agent at `skills/ppt-canva/SKILL.md`.
+
+### Muse, Codex, Gemini CLI, and other file-based agents
+
+Copy the adapter for your agent into the project root:
+
+- `adapters/AGENTS.md` for AGENTS.md-based agents
+- `adapters/CLAUDE.md` for Claude Code
+- `adapters/GEMINI.md` for Gemini CLI
+- `adapters/cursor/ppt-canva.mdc` for Cursor rules
+
+### ChatGPT and generic chat AIs
+
+Upload or paste `skills/ppt-canva/SKILL.md`, `skills/ppt-canva/references/tokens_and_gates.json`, and `skills/ppt-canva/references/style_guide.md` as project knowledge/instructions. Ask the AI to extract the audit manifest before building and to block final delivery until every item passes.
+
+## Validate a deck
+
+```bash
+pip install python-pptx
+python skills/ppt-canva/scripts/validate_deck.py deck.pptx --pdf deck.pdf --manifest audit-manifest.json
+```
+
+## Design
+
+One source of truth lives in `skills/ppt-canva`. Adapters only point back to it, so rules do not drift between AI tools.
