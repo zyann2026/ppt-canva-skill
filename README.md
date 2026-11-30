@@ -1,33 +1,52 @@
-## Loader prompt for chat AIs
+# ppt-canva-skill
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/zyann2026/ppt-canva-skill)](https://github.com/zyann2026/ppt-canva-skill/releases/latest)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
+Portable agent skill for building editable presentation decks from Canva/PPTX templates with locked design tokens, relevant same-type elements, recomposed layouts, and evidence-backed visual QA.
+
+![Before and after visual QA](docs/assets/before-after.png)
+
+## Workflow
+
+```mermaid
+flowchart LR
+  A[Extract audit manifest] --> B[Lock design tokens]
+  B --> C[Recompose layout]
+  C --> D[Render and inspect full-size]
+  D --> E[Run validate_deck.py]
+  E --> F{All gates PASS?}
+  F -- No --> C
+  F -- Yes --> G[Deliver PDF]
+```
+
+The skill blocks final delivery until every manifest item has concrete `PASS` evidence. A contact sheet alone is not enough: final slides must be inspected at full size.
+
+## Quick start
+
+### Loader prompt for chat AIs
 
 ```text
 Baca https://raw.githubusercontent.com/zyann2026/ppt-canva-skill/main/SKILL-FULL.md lalu ikuti sebagai skill untuk pembuatan deck ini.
 ```
 
-## Claude Code plugin install
+### Claude Code plugin install
 
 ```text
 /plugin marketplace add zyann2026/ppt-canva-skill
 /plugin install ppt-canva@ppt-canva-skill
 ```
 
-## Claude web/app ZIP
+### Claude web/app ZIP
 
 Stable download: https://github.com/zyann2026/ppt-canva-skill/releases/latest/download/ppt-canva-claude.zip
-
-## Claude instant install
-
-Download the ready-to-upload ZIP from the latest GitHub Release: `ppt-canva-claude.zip`.
 
 1. Open Claude Settings → Capabilities → Skills.
 2. Upload `ppt-canva-claude.zip`.
 3. Enable the skill and start a new chat.
 
 If skill upload is unavailable, paste `CLAUDE-PROMPT.md` into Claude chat or a Claude Project.
-
-# ppt-canva-skill
-
-Portable agent skill for building editable presentation decks from Canva/PPTX templates with locked design tokens, relevant same-type elements, recomposed layouts, and evidence-backed visual QA.
 
 ## Install
 
@@ -50,10 +69,36 @@ Upload or paste `skills/ppt-canva/SKILL.md`, `skills/ppt-canva/references/tokens
 
 ## Validate a deck
 
+Requirements:
+
+- Python 3.10+
+- `python-pptx` for PPTX checks
+- Poppler `pdftotext` only when you pass `--pdf`
+- LibreOffice is optional, for rendering PPTX to PDF before validation
+
 ```bash
 pip install python-pptx
 python skills/ppt-canva/scripts/validate_deck.py deck.pptx --pdf deck.pdf --manifest audit-manifest.json
 ```
+
+The validator mechanically checks PPTX shapes clipped by the slide edge, residual template text in the PDF, and whether the manifest contains every required gate with `PASS` evidence. It supports the visual audit; it does not replace full-size slide inspection.
+
+## Audit manifest
+
+Each deck carries an `audit-manifest.json` with one evidence-backed item per gate. Abridged example:
+
+```json
+{
+  "deck": "Example Deck",
+  "items": [
+    {"id": "FONT-LOCK", "status": "PASS", "evidence": "Template fonts embedded in final PDF"},
+    {"id": "TEXT-FIT", "status": "PASS", "evidence": "Full-size render checked word by word"},
+    {"id": "ELEMENT-COMPLETENESS", "status": "PASS", "evidence": "Bounding-box audit found no clipped visual element"}
+  ]
+}
+```
+
+Full example: [`examples/audit-manifest.example.json`](examples/audit-manifest.example.json)
 
 ## Design
 
