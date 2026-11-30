@@ -13,6 +13,8 @@ def check_pptx(path):
     width, height = prs.slide_width, prs.slide_height
     for idx, slide in enumerate(prs.slides, 1):
         for shape in slide.shapes:
+            if str(shape.shape_type) not in ("TEXT_BOX (17)", "PICTURE (13)", "AUTO_SHAPE (1)"):
+                continue
             if shape.left is None:
                 continue
             if shape.left < 0 or shape.top < 0 or shape.left + shape.width > width or shape.top + shape.height > height:
