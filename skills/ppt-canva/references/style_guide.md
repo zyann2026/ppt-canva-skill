@@ -239,3 +239,8 @@ Cocokkan jenis isi dengan pola penempatan yang dipelajari dari template. Buat pe
 ## Elemen konteks wajib
 
 Cover wajib punya elemen hero topik yang langsung dikenali. Slide isi wajib punya ikon, ilustrasi, foto, atau simbol yang terikat pada konsep slide itu. Bila template hanya menyediakan stok generik, buat elemen se-tipe dan se-gaya, misalnya raster transparan bertekstur untuk template ilustratif. Elemen konteks harus utuh terlihat, tidak menutup teks, dan tercatat di manifest `CONTEXT-ELEMENTS`.
+
+
+## Opsi ikon/elemen sebelum bangun
+
+Konfirmasi awal wajib menanyakan mode ikon/elemen: pertahankan ikon/elemen template yang relevan, atau buat elemen konteks baru. Bila template generik atau elemennya tidak nyambung topik, rekomendasikan elemen konteks baru.

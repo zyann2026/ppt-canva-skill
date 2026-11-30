@@ -276,6 +276,10 @@
     "context_element_gate": {
       "rule": "Setiap deck wajib punya rencana elemen konteks per slide. Cover wajib elemen hero topik; slide isi wajib ikon/ilustrasi/foto yang membuat konsepnya dikenali. Bila template hanya punya stok generik, buat atau cari elemen se-tipe (raster transparan untuk template ilustratif, foto untuk template foto, render 3D untuk template 3D), pasang di zona aman, dan buktikan di manifest CONTEXT-ELEMENTS. Menghapus elemen tak relevan saja tidak cukup bila slide masih tanpa elemen topik.",
       "fail_if": "Deck hanya mengganti teks pada stok generik template tanpa elemen visual spesifik topik."
+    },
+    "element_mode_gate": {
+      "rule": "Sebelum membangun, konfirmasi awal wajib memberi opsi ikon/elemen kepada pengguna: pertahankan ikon/elemen template yang relevan, atau buat elemen konteks baru. Opsi ini digabung dengan konfirmasi topik/draf materi. Bila elemen template generik atau tidak nyambung topik, rekomendasi wajib buat elemen konteks baru.",
+      "fail_if": "Deck dibangun tanpa pilihan mode ikon/elemen dari pengguna padahal mode itu belum ditentukan."
     }
   },
   "cross_reference_policy": {
