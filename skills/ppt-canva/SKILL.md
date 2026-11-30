@@ -20,7 +20,7 @@ Build presentation decks from an existing template without letting template left
 ## Hard gates
 
 - Read `references/tokens_and_gates.json` for machine-readable gates and `references/style_guide.md` for visual QA rules.
-- Every icon, photo, chart, logo, and specific decoration must be inventoried. Specific decorations on overlays/backgrounds are not exempt because they match the template style class.
+- Every icon, photo, chart, logo, background photo layer, freeform image layer, and specific decoration must be inventoried with a keep/replace/remove decision. Specific decorations and photo layers on overlays/backgrounds are not exempt because they match the template style class. Generic building/architecture photos fail unless the topic is architecture or that exact place.
 - Replacement elements must match the old element type: illustrated templates need illustrated textured elements, 3D templates need 3D elements, photo templates need photos. Flat native shapes fail on illustrated templates.
 - A deck fails `CONTEXT-ELEMENTS` when it only swaps text into generic template art. The cover needs a topic hero element, and content slides need contextual icons/illustrations/photos tied to their concepts, rendered in the template style and fully visible.
 - Every visual element must be fully visible: its bounding box stays inside the slide and is not partially covered by panels, text, or shapes above it. Background bleed is the only exception.
